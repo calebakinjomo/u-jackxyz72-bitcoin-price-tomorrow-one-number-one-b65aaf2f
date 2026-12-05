@@ -86,6 +86,13 @@ function main(): void {
   if ((entry.match(/\$\d[\d,]*/g) ?? []).length !== 1) {
     throw new Error("entry must contain exactly one price");
   }
+  if (TARGET_PRICE_USD !== INPUTS.flashCrashLowUsd) {
+    throw new Error("target price must equal the flash-crash low");
+  }
+  // Exactly one reasoning sentence: the entry is "<price>. <sentence>".
+  if (entry.split(". ").length !== 2 || !entry.endsWith(".")) {
+    throw new Error("entry must be one price followed by exactly one sentence");
+  }
 
   mkdirSync("/output", { recursive: true });
   writeFileSync("/output/entry.txt", entry, "utf8");
